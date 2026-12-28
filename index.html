@@ -59,20 +59,42 @@
     .hobby::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: -55px; top: -55px; background: rgba(197,243,107,.12); }
     .hobby.movie::after { background: rgba(125,211,252,.13); }
     .hobby.game {
-      min-height: 470px;
+      min-height: 500px;
       justify-content: flex-end;
       isolation: isolate;
-      background: #111827 url("images.jfif") center 35% / cover no-repeat;
-      border-color: rgba(255,255,255,.2);
+      background-color: #111827;
+      background-image: url("images.jfif");
+      background-position: center 35%;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border-color: rgba(255,255,255,.28);
+      box-shadow: 0 18px 45px rgba(0,0,0,.28);
     }
     .hobby.game::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(180deg, rgba(5,10,20,.08) 0%, rgba(5,10,20,.28) 30%, rgba(5,10,20,.94) 100%);
+      background:
+        linear-gradient(180deg, rgba(5,10,20,.02) 0%, rgba(5,10,20,.12) 42%, rgba(5,10,20,.94) 100%),
+        linear-gradient(90deg, rgba(5,10,20,.12), transparent 28%, transparent 72%, rgba(5,10,20,.12));
     }
-    .hobby.game::after { display: none; }
+    /* 裝飾性煙霧：沿卡片邊緣散開，不遮住主要人物與文字 */
+    .hobby.game::after {
+      content: "";
+      display: block;
+      position: absolute;
+      z-index: 0;
+      inset: -18px;
+      pointer-events: none;
+      opacity: .72;
+      filter: blur(17px);
+      background:
+        radial-gradient(ellipse at 0% 18%, rgba(205,211,216,.52) 0%, rgba(174,184,194,.22) 15%, transparent 34%),
+        radial-gradient(ellipse at 100% 26%, rgba(220,224,228,.48) 0%, rgba(174,184,194,.2) 16%, transparent 35%),
+        radial-gradient(ellipse at 5% 88%, rgba(196,204,211,.42) 0%, rgba(160,171,181,.18) 18%, transparent 37%),
+        radial-gradient(ellipse at 96% 84%, rgba(205,211,216,.44) 0%, rgba(174,184,194,.18) 17%, transparent 36%);
+    }
     .hobby.game > div { position: relative; z-index: 1; }
     .hobby.game h3 { color: #fff; }
     .hobby.game p { color: #f0f3f8; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
