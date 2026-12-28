@@ -58,9 +58,26 @@
     .hobby { min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
     .hobby::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: -55px; top: -55px; background: rgba(197,243,107,.12); }
     .hobby.movie::after { background: rgba(125,211,252,.13); }
-    .hobby.game::after { background: rgba(190,150,255,.15); }
+    .hobby.game {
+      min-height: 470px;
+      justify-content: flex-end;
+      isolation: isolate;
+      background: #111827 url("images.jfif") center 35% / cover no-repeat;
+      border-color: rgba(255,255,255,.2);
+    }
+    .hobby.game::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(5,10,20,.08) 0%, rgba(5,10,20,.28) 30%, rgba(5,10,20,.94) 100%);
+    }
+    .hobby.game::after { display: none; }
+    .hobby.game > div { position: relative; z-index: 1; }
+    .hobby.game h3 { color: #fff; }
+    .hobby.game p { color: #f0f3f8; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+    .hobby.game .tag { background: rgba(10,15,28,.72); border-color: rgba(255,255,255,.28); }
     .hobby-icon { font-size: 3rem; position: relative; z-index: 1; }
-    .game-cover { display: block; width: 100%; max-height: 230px; object-fit: cover; object-position: center 35%; border-radius: 16px; margin: 0 0 20px; }
     .hobby h3 { font-size: 1.55rem; margin: 0 0 8px; }
     .hobby p { color: var(--muted); margin: 0; }
     .tag { display: inline-block; margin-top: 18px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--lime); font-size: .8rem; }
@@ -146,8 +163,7 @@
             <span class="tag">電影 · 故事 · 想像</span>
           </div>
         </article>
-        <article class="card hobby game">
-          <img class="game-cover" src="images.jfif" alt="Counter-Strike 2 遊戲封面">
+        <article class="card hobby game" aria-label="打遊戲：Counter-Strike 2">
           <div>
             <h3>打遊戲</h3>
             <p>我喜歡在遊戲中挑戰自己，享受與對手競爭的過程。尤其是成功獲勝的那一刻，總能帶給我滿滿的成就感。比賽進入緊張時刻時，心跳也會跟著加速，讓我感受到刺激與興奮。對我來說，遊戲不只是娛樂，更是享受挑戰、突破自我和追求勝利的樂趣。</p>
