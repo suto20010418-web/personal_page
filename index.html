@@ -82,7 +82,7 @@
       box-shadow: 0 22px 55px rgba(0,113,155,.22), inset 0 2px 0 rgba(255,255,255,.9);
     }
     .hero::before {
-      content: "🫧     🐬       🫧";
+      content: "🫧       🫧";
       position: absolute; z-index: -1; right: 3%; top: 12%;
       font-size: clamp(2rem, 5vw, 4.8rem); letter-spacing: .15em;
       opacity: .82; filter: drop-shadow(0 8px 10px rgba(0,85,130,.18));
@@ -95,7 +95,20 @@
       border: 1px solid rgba(255,255,255,.7);
       box-shadow: inset -18px -22px 45px rgba(0,116,166,.16), 0 0 45px rgba(255,255,255,.38);
     }
-    .hero > div { max-width: 680px; padding: 30px; border-radius: 28px; background: rgba(239,252,255,.72); border: 1px solid rgba(255,255,255,.9); backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0,96,140,.10); }
+    .hero > div { position: relative; max-width: 680px; padding: 30px; border-radius: 28px; background: rgba(239,252,255,.72); border: 1px solid rgba(255,255,255,.9); backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0,96,140,.10); }
+    /* 海豚沿著自我介紹玻璃卡片右側點綴，避免遮住標題與照片 */
+    .hero > div::after {
+      content: "🐬";
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-12deg);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 7px 9px rgba(0,91,135,.25));
+    }
     .aero-caption { display:none; }
 
     .eyebrow { color: #007fa6; font-size: .82rem; font-weight: 800; letter-spacing: .18em; }
@@ -182,6 +195,7 @@
       .hero { min-height: 55vh; padding: 35px 18px; border-radius: 26px; background-size: 100% 100%, auto, auto, auto, auto, auto, auto 68%; background-position: center, center, center, center, center, center, 96% bottom; }
       .hero > div { padding: 22px; }
       .hero::before { right: 1%; top: 5%; }
+      .hero > div::after { right: -12px; top: auto; bottom: -25px; transform: rotate(-12deg); font-size: 2.8rem; }
       .about, .hobbies { grid-template-columns: 1fr; }
       body { background-size: 100% 100%, 48vw 25vh, 48vw 25vh, 48vw 25vh, 48vw 25vh, auto, auto, auto; }
       .section-head { align-items: start; flex-direction: column; }
