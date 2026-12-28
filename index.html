@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="史徒的個人介紹網站：喜歡打匹克球，也喜歡看電影。">
+  <meta name="description" content="史徒的個人介紹網站：喜歡打匹克球、看電影和玩遊戲。">
   <title>史徒｜我的個人網站</title>
   <style>
     :root {
@@ -40,7 +40,7 @@
     .eyebrow { color: var(--lime); font-size: .82rem; font-weight: 800; letter-spacing: .18em; }
     h1 { font-size: clamp(3.4rem, 10vw, 7.5rem); line-height: .98; margin: 18px 0; letter-spacing: -.06em; }
     h1 span { color: var(--lime); }
-    .intro { max-width: 580px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); }
+    .intro { max-width: 650px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
     .btn { display: inline-block; padding: 11px 19px; border-radius: 999px; font-weight: 800; background: var(--lime); color: #17220c; }
     .btn.secondary { background: transparent; border: 1px solid var(--line); color: var(--text); }
@@ -54,20 +54,25 @@
     .big-emoji { font-size: 4rem; }
     .about-mark strong { font-size: 1.5rem; }
     .about-copy { color: var(--muted); align-self: center; }
-    .hobbies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .hobby { min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
+    .hobbies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .hobby { min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
     .hobby::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: -55px; top: -55px; background: rgba(197,243,107,.12); }
     .hobby.movie::after { background: rgba(125,211,252,.13); }
+    .hobby.game::after { background: rgba(190,150,255,.15); }
     .hobby-icon { font-size: 3rem; position: relative; z-index: 1; }
     .hobby h3 { font-size: 1.55rem; margin: 0 0 8px; }
-    .hobby p { color: var(--muted); margin: 0; max-width: 420px; }
+    .hobby p { color: var(--muted); margin: 0; }
     .tag { display: inline-block; margin-top: 18px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--lime); font-size: .8rem; }
     .movie .tag { color: var(--blue); }
+    .game .tag { color: #c4a5ff; }
     .quote { text-align: center; padding: 42px 25px; }
     .quote p { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 700; margin: 0; }
     .quote span { color: var(--lime); }
     footer { border-top: 1px solid var(--line); padding: 25px 0 35px; color: var(--muted); font-size: .88rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hobbies { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 680px) {
       .nav-links { gap: 12px; font-size: .82rem; }
       .hero { min-height: 55vh; padding: 55px 0; }
@@ -93,7 +98,7 @@
       <div>
         <div class="eyebrow">WELCOME TO MY WORLD</div>
         <h1>嗨，我是<br><span>史徒。</span></h1>
-        <p class="intro">歡迎來到我的個人網站！這裡記錄著我的日常與喜好。平常喜歡運動，也喜歡透過電影探索不同的故事和世界。</p>
+        <p class="intro">歡迎來到我的個人網站！我喜歡打匹克球、看電影，也喜歡玩遊戲。在運動中享受活力，在電影裡探索故事，也在遊戲挑戰中追求勝利與成就感。</p>
         <div class="hero-actions">
           <a class="btn" href="#hobbies">認識我的興趣 ↓</a>
           <a class="btn secondary" href="#about">關於我</a>
@@ -113,7 +118,7 @@
         </div>
         <div class="card about-copy">
           <p>我是史徒，一個喜歡嘗試不同事物、享受生活的人。</p>
-          <p>我的興趣有兩個：打匹克球和看電影。一個讓我動起來、享受運動的樂趣；另一個讓我放慢腳步，沉浸在精彩的故事裡。</p>
+          <p>我的興趣有打匹克球、看電影和打遊戲。匹克球讓我享受運動的樂趣，電影帶我進入不同的故事，而遊戲則讓我挑戰自己，在競爭中體驗緊張與刺激。</p>
         </div>
       </div>
     </section>
@@ -138,6 +143,14 @@
             <h3>看電影</h3>
             <p>我也喜歡看電影，享受不同類型的故事、角色和畫面。每一部電影，都可能帶來新的想法與感受。</p>
             <span class="tag">電影 · 故事 · 想像</span>
+          </div>
+        </article>
+        <article class="card hobby game">
+          <div class="hobby-icon">🎮</div>
+          <div>
+            <h3>打遊戲</h3>
+            <p>我喜歡在遊戲中挑戰自己，享受與對手競爭的過程。尤其是成功獲勝的那一刻，總能帶給我滿滿的成就感。比賽進入緊張時刻時，心跳也會跟著加速，讓我感受到刺激與興奮。對我來說，遊戲不只是娛樂，更是享受挑戰、突破自我和追求勝利的樂趣。</p>
+            <span class="tag">遊戲 · 競爭 · 成就感</span>
           </div>
         </article>
       </div>
