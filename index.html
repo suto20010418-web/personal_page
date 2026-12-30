@@ -178,14 +178,18 @@
     .tag { display: inline-block; margin-top: 18px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--lime); font-size: .8rem; }
     .movie .tag { color: var(--blue); }
     .game .tag { color: #c4a5ff; }
-    /* 圖片展示：留白與固定比例，讓版面保持清爽 */
-    .about-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
-    .photo-card { margin: 0; padding: 12px; overflow: hidden; }
-    .photo-card img { display: block; width: 100%; height: 250px; object-fit: cover; border-radius: 16px; }
-    .photo-card figcaption { padding: 10px 5px 2px; color: var(--muted); font-size: .9rem; text-align: center; }
-    .hobby-photo { min-height: 310px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, transparent 45%, rgba(5,35,55,.78)), url("images(6).jpg") center / cover no-repeat; }
-    .hobby-photo h3, .hobby-photo p { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.65); }
-    .hobby-photo .photo-caption { position: relative; z-index: 1; padding: 12px; border-radius: 16px; background: rgba(5,35,55,.48); backdrop-filter: blur(5px); }
+    /* 夢幻藍照片展示：上下錯落、加大卡片並以柔光描邊 */
+    .about-gallery { display: flex; flex-direction: column; gap: 34px; margin: 34px auto 0; padding: 8px 3%; }
+    .photo-card, .hobby-photo { position: relative; isolation: isolate; margin: 0; padding: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,.96); border-radius: 30px; background: linear-gradient(135deg,rgba(255,255,255,.9),rgba(154,220,255,.55),rgba(225,245,255,.82)); box-shadow: 0 0 0 2px rgba(112,196,255,.22), 0 0 24px rgba(99,190,255,.42), 0 18px 42px rgba(35,116,190,.18), inset 0 2px 0 rgba(255,255,255,.98); }
+    .photo-card::before, .hobby-photo::before { content: ""; position: absolute; z-index: -1; inset: -35%; pointer-events: none; background: radial-gradient(circle at 18% 20%,rgba(255,255,255,.9),transparent 22%), radial-gradient(circle at 82% 78%,rgba(105,196,255,.42),transparent 30%); }
+    .photo-card:nth-child(1) { width: min(78%, 760px); align-self: flex-start; transform: rotate(-1deg); }
+    .photo-card:nth-child(2) { width: min(78%, 760px); align-self: flex-end; transform: rotate(1deg); }
+    .photo-card img { display: block; width: 100%; height: clamp(280px, 36vw, 430px); object-fit: cover; border-radius: 20px; filter: contrast(1.12) saturate(1.16) brightness(1.04); box-shadow: 0 8px 24px rgba(24,105,170,.16); }
+    .photo-card figcaption { padding: 14px 8px 4px; color: #145b91; font-size: 1rem; font-weight: 700; text-align: center; letter-spacing: .04em; }
+    .hobby-photo { width: min(82%, 820px); min-height: 430px; margin: 36px 2% 0 auto; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg,rgba(7,35,78,.02) 25%,rgba(7,35,78,.72)), url("images(6).jpg") center / cover no-repeat; transform: rotate(.8deg); }
+    .hobby-photo h3, .hobby-photo p { color: #fff; text-shadow: 0 1px 5px rgba(0,0,0,.7); }
+    .hobby-photo .photo-caption { position: relative; z-index: 1; padding: 20px; border: 1px solid rgba(255,255,255,.4); border-radius: 20px; background: rgba(7,45,91,.52); backdrop-filter: blur(8px); }
+    .hobby-photo::after { content: "✦  ✧  ✦"; position: absolute; top: 20px; right: 26px; color: rgba(255,255,255,.92); font-size: 1.5rem; letter-spacing: .35em; text-shadow: 0 0 15px #8bdcff; pointer-events: none; }
     .quote { text-align: center; padding: 42px 25px; }
     .quote p { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 700; margin: 0; }
     .quote span { color: #008eb7; }
@@ -201,7 +205,10 @@
       .hero::before { right: 1%; top: 5%; }
       .hero > div::after { right: -12px; top: auto; bottom: -25px; transform: rotate(-12deg); font-size: 2.8rem; }
       .about, .hobbies, .about-gallery { grid-template-columns: 1fr; }
-      .photo-card img { height: 220px; }
+      .about-gallery { gap: 24px; padding: 0; }
+      .photo-card:nth-child(1), .photo-card:nth-child(2), .hobby-photo { width: 94%; }
+      .photo-card img { height: 250px; }
+      .hobby-photo { min-height: 320px; margin-top: 26px; }
       body { background-size: 100% 100%, auto, auto, auto, auto; }
       .section-head { align-items: start; flex-direction: column; }
       .card { padding: 23px; }
@@ -289,13 +296,13 @@
             <span class="tag">遊戲 · 競爭 · 成就感</span>
           </div>
         </article>
-        <article class="card hobby hobby-photo" aria-label="我的興趣照片">
-          <div class="photo-caption">
-            <h3>興趣時光</h3>
-            <p>把喜歡的事，變成生活裡的精彩片段。</p>
-          </div>
-        </article>
       </div>
+      <article class="hobby-photo" aria-label="我的興趣照片">
+        <div class="photo-caption">
+          <h3>興趣時光</h3>
+          <p>把喜歡的事，變成生活裡的精彩片段。</p>
+        </div>
+      </article>
     </section>
 
     <section class="wrap">
