@@ -180,7 +180,7 @@
     .game .tag { color: #c4a5ff; }
     /* 夢幻藍照片展示：上下錯落、加大卡片並以柔光描邊 */
     .about-gallery { display: flex; flex-direction: column; gap: 34px; margin: 10px auto 42px; padding: 8px 3%; }
-    .photo-card { position: relative; isolation: isolate; margin: 0; padding: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,.96); border-radius: 30px; background: linear-gradient(135deg,rgba(255,255,255,.9),rgba(154,220,255,.55),rgba(225,245,255,.82)); box-shadow: 0 0 0 2px rgba(112,196,255,.22), 0 0 24px rgba(99,190,255,.42), 0 18px 42px rgba(35,116,190,.18), inset 0 2px 0 rgba(255,255,255,.98); }
+    .photo-card { position: relative; isolation: isolate; margin: 0; padding: 28px; overflow: hidden; border: 3px solid rgba(255,255,255,.99); border-radius: 34px; background: linear-gradient(135deg,rgba(255,255,255,.98),rgba(177,226,255,.72),rgba(235,249,255,.96)); box-shadow: 0 0 0 3px rgba(112,196,255,.25), 0 0 30px rgba(99,190,255,.5), 0 18px 42px rgba(35,116,190,.18), inset 0 3px 0 rgba(255,255,255,1); }
     .photo-card::before { content: ""; position: absolute; z-index: -1; inset: -35%; pointer-events: none; background: radial-gradient(circle at 18% 20%,rgba(255,255,255,.9),transparent 22%), radial-gradient(circle at 82% 78%,rgba(105,196,255,.42),transparent 30%); }
     .photo-card:nth-child(1) { width: min(78%, 760px); align-self: flex-start; transform: rotate(-1deg); }
     .photo-card:nth-child(2) { width: min(78%, 760px); align-self: flex-end; transform: rotate(1deg); }
@@ -203,7 +203,7 @@
       .hero > div::after { right: -12px; top: auto; bottom: -25px; transform: rotate(-12deg); font-size: 2.8rem; }
       .about, .hobbies, .about-gallery { grid-template-columns: 1fr; }
       .about-gallery { gap: 24px; padding: 0; }
-      .photo-card:nth-child(1), .photo-card:nth-child(2), .photo-card:nth-child(3) { width: 94%; }
+      .photo-card:nth-child(1), .photo-card:nth-child(2), .photo-card:nth-child(3) { width: 94%; padding: 20px; }
       .photo-card img { height: 250px; }
       body { background-size: 100% 100%, auto, auto, auto, auto; }
       .section-head { align-items: start; flex-direction: column; }
